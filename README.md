@@ -1,4 +1,4 @@
-# 🎒 Absensi Digital TK — Absensi Kartu + Notifikasi Orang Tua
+1# 🎒 Absensi Digital TK — Absensi Kartu + Notifikasi Orang Tua
 
 Aplikasi absensi siswa TK berbasis web yang dijalankan **dari HP guru**. Siswa membawa
 kartu berisi QR code, guru men-scan kartu dengan kamera HP, lalu sistem otomatis:
