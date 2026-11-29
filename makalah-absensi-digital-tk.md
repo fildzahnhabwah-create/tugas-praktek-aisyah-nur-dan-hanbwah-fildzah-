@@ -1,6 +1,6 @@
 # MAKALAH
 
-## SISTEM ABSENSI DIGITAL TAMAN KANAK-KANAK BERBASIS QR CODE
+## RANCANG BANGUN PROTOTIPE SISTEM ABSENSI DIGITAL PADA TK ABA 03 KARANGASEM BERBASIS QR CODE
 
 Disusun untuk memenuhi tugas praktik pengembangan web
 
@@ -9,7 +9,11 @@ Disusun untuk memenuhi tugas praktik pengembangan web
 1. Aisyah Nur
 2. Habwah Fildzah
 
-**[Nama Sekolah/Instansi] · [Kota] · 2026**
+**Nama sekolah: TK ABA 03 Karangasem**
+
+**Alamat: Jetak, Paciran, Lamongan**
+
+**Tahun: 2026**
 
 ---
 
@@ -21,7 +25,7 @@ Aplikasi ini dirancang untuk membantu guru mencatat kehadiran, memantau penjempu
 
 Penulis menyadari bahwa makalah ini masih dapat disempurnakan. Saran dan masukan diharapkan agar aplikasi dan dokumentasinya menjadi lebih baik.
 
-**[Kota], 2026 — Penyusun**
+**Paciran, 2026 — Penyusun**
 
 ---
 
@@ -34,6 +38,7 @@ Penulis menyadari bahwa makalah ini masih dapat disempurnakan. Saran dan masukan
    - 1.3 Tujuan
    - 1.4 Manfaat
    - 1.5 Batasan Masalah
+   - 1.6 Profil Proyek
 3. BAB II Landasan Teori
    - 2.1 Sistem Informasi
    - 2.2 QR Code
@@ -60,7 +65,7 @@ Penulis menyadari bahwa makalah ini masih dapat disempurnakan. Saran dan masukan
 
 ## ABSTRAK
 
-Pencatatan kehadiran dan pengelolaan penjemputan merupakan kegiatan rutin di taman kanak-kanak. Pencatatan manual dapat menyulitkan guru ketika harus memperbarui daftar hadir, memeriksa anak yang belum dijemput, dan menyampaikan informasi kepada orang tua. Proyek ini menghasilkan prototipe aplikasi web absensi digital yang menggunakan kode QR pada kartu siswa. Guru dapat memindai kartu melalui kamera atau memasukkan kode secara manual, mencatat kepulangan, melihat antrean penjemputan, mengelola data siswa, serta membuat rekap harian dan file CSV. Data prototipe disimpan pada `localStorage` di browser. Pemberitahuan WhatsApp disiapkan sebagai pesan yang perlu ditinjau dan dikirim oleh guru, bukan dikirim otomatis oleh server. Aplikasi dibuat menggunakan HTML, CSS, dan JavaScript tanpa backend. Hasil proyek menunjukkan bahwa prototipe dapat menggambarkan alur absensi dan penjemputan, tetapi penggunaan nyata masih memerlukan autentikasi, penyimpanan terpusat, pengamanan data anak, dan pengujian lebih lanjut.
+Pencatatan kehadiran dan pengelolaan penjemputan merupakan kegiatan rutin di taman kanak-kanak. Makalah ini membahas prototipe aplikasi web absensi digital untuk TK ABA 03 Karangasem yang menggunakan kode QR pada kartu siswa. Guru dapat memindai kartu melalui kamera atau memasukkan kode secara manual, mencatat kedatangan dan kepulangan, memantau antrean penjemputan, mengelola data siswa, serta membuat laporan harian dan ekspor CSV. Aplikasi menggunakan HTML, CSS, dan JavaScript tanpa backend; data disimpan di `localStorage` pada browser. Konfigurasi sekolah pada versi proyek mencakup kelas PAUD, TK A, dan TK B dengan jam belajar 07.00–09.30. Pesan WhatsApp disiapkan untuk ditinjau dan dikirim manual oleh guru, bukan dikirim otomatis oleh server. Prototipe cocok untuk demonstrasi, tetapi belum dapat dianggap sebagai sistem produksi karena belum memiliki autentikasi maupun penyimpanan terpusat. Penggunaan nyata memerlukan pengamanan dan pengujian tambahan, terutama karena data yang dikelola menyangkut anak.
 
 **Kata kunci:** absensi digital, taman kanak-kanak, QR Code, aplikasi web, penjemputan.
 
@@ -78,7 +83,7 @@ Berdasarkan kebutuhan tersebut, dibuat prototipe Absensi Digital TK. Setiap sisw
 
 ## 1.2 Rumusan Masalah
 
-1. Bagaimana merancang aplikasi web untuk mencatat kehadiran siswa TK menggunakan kode QR?
+1. Bagaimana merancang aplikasi web untuk mencatat kehadiran siswa TK ABA 03 Karangasem menggunakan kode QR?
 2. Bagaimana membantu guru memantau siswa yang sudah pulang tetapi belum dijemput?
 3. Bagaimana menyajikan data kehadiran dan riwayat penjemputan agar mudah diperiksa?
 4. Apa saja batasan prototipe yang perlu diperhatikan sebelum digunakan di sekolah?
@@ -106,6 +111,18 @@ Berdasarkan kebutuhan tersebut, dibuat prototipe Absensi Digital TK. Setiap sisw
 4. Pemindaian kamera memerlukan izin pengguna dan konteks aman seperti `localhost` atau HTTPS.
 5. Data awal pada repositori merupakan data contoh anonim, bukan data siswa sebenarnya.
 
+## 1.6 Profil Proyek
+
+| Informasi | Keterangan |
+|---|---|
+| Nama aplikasi | Absensi Digital TK |
+| Sekolah | TK ABA 03 Karangasem |
+| Lokasi | Jetak, Paciran, Lamongan |
+| Jenjang/kelompok | PAUD, TK A, dan TK B |
+| Jam sekolah pada konfigurasi | 07.00–09.30 |
+| Tahun ajaran pada konfigurasi | 2026/2027 |
+| Bentuk aplikasi | Situs web statis/prototipe front-end |
+
 ---
 
 # BAB II — LANDASAN TEORI
@@ -126,11 +143,11 @@ Aplikasi dibuat dengan HTML untuk struktur halaman, CSS untuk tampilan, dan Java
 
 ## 2.4 Penyimpanan Browser
 
-`localStorage` memungkinkan aplikasi menyimpan data berbentuk teks pada browser untuk origin tertentu dan mempertahankannya di antara sesi browser. Pada prototipe ini, data aplikasi diserialisasi sebagai JSON dan disimpan dengan kunci `tk_absensi_v1`. Penyimpanan ini praktis untuk demonstrasi, tetapi tidak menyediakan sinkronisasi antarperangkat, kontrol akses pengguna, maupun pencadangan terpusat.
+`localStorage` memungkinkan aplikasi menyimpan data berbentuk teks pada browser untuk origin tertentu dan mempertahankannya di antara sesi browser [1]. Pada prototipe ini, data aplikasi diserialisasi sebagai JSON dan disimpan dengan kunci `tk_absensi_v1`. Penyimpanan ini praktis untuk demonstrasi, tetapi tidak menyediakan sinkronisasi antarperangkat, kontrol akses pengguna, maupun pencadangan terpusat. Data pada domain Vercel dan domain khusus juga memiliki ruang penyimpanan browser yang berbeda karena origin-nya berbeda.
 
 ## 2.5 Akses Kamera
 
-Pemindaian QR melalui kamera menggunakan API media browser. Akses kamera memerlukan persetujuan pengguna dan umumnya hanya tersedia pada konteks aman, seperti HTTPS atau `localhost`. Karena itu aplikasi menyediakan input kode manual sebagai alternatif.
+Pemindaian QR melalui kamera menggunakan API media browser `getUserMedia()` [2]. Akses kamera memerlukan persetujuan pengguna dan umumnya hanya tersedia pada konteks aman, seperti HTTPS atau `localhost`. Karena itu aplikasi menyediakan input kode manual sebagai alternatif.
 
 ---
 
@@ -138,7 +155,7 @@ Pemindaian QR melalui kamera menggunakan API media browser. Akses kamera memerlu
 
 ## 3.1 Pendekatan Pengembangan
 
-Pengembangan prototipe dilakukan secara bertahap: mengidentifikasi alur yang dibutuhkan guru, menyusun halaman, mengimplementasikan pencatatan dan tampilan data, lalu memeriksa skenario penggunaan. Pendekatan ini sesuai untuk proyek praktik karena fitur dapat dicoba dan disempurnakan secara bertahap.
+Pengembangan prototipe dilakukan secara bertahap: (1) mengidentifikasi alur absensi dan penjemputan, (2) menyusun struktur halaman dan data, (3) mengimplementasikan fungsi dengan HTML, CSS, dan JavaScript, serta (4) memeriksa skenario penggunaan. Urutan ini menjelaskan proses pengembangan proyek praktik; makalah ini tidak mengklaim penggunaan metodologi penelitian formal atau uji lapangan di sekolah.
 
 ## 3.2 Analisis Kebutuhan
 
@@ -169,10 +186,10 @@ Prototipe berjalan pada browser dengan susunan berikut:
 1. **Lapisan tampilan:** halaman HTML dan stylesheet CSS.
 2. **Lapisan interaksi:** file JavaScript tiap halaman untuk pemindaian, formulir, navigasi, dan render.
 3. **Lapisan data:** `store.js` mengelola data aplikasi melalui `localStorage`.
-4. **Pustaka eksternal:** pustaka QR Code dan pemindai QR dimuat dari CDN.
+4. **Pustaka eksternal:** QRCode.js digunakan untuk menggambar kode QR [3], sedangkan jsQR digunakan untuk membaca QR dari gambar/video [4]. Keduanya dimuat dari CDN sehingga memerlukan koneksi internet.
 5. **WhatsApp:** aplikasi membentuk pesan dan membuka WhatsApp untuk tindakan manual guru.
 
-Tidak ada server backend pada versi ini. Setiap browser mempunyai penyimpanan sendiri.
+Tidak ada server backend pada versi ini. Setiap browser mempunyai penyimpanan sendiri. Berkas statis proyek dapat di-deploy pada layanan hosting seperti Vercel; deployment tidak mengubah penyimpanan lokal menjadi basis data bersama.
 
 ## 3.4 Alur Kerja
 
@@ -222,30 +239,30 @@ Aplikasi terdiri atas enam halaman utama:
 
 File JavaScript dibagi sesuai halaman. `data.js` memuat pengaturan dan siswa contoh, `store.js` menangani penyimpanan serta aturan absensi, dan `ui.js` menyediakan komponen bersama. Event `db:berubah` digunakan agar komponen pada halaman yang sedang terbuka dapat memperbarui tampilan setelah data berubah.
 
-Batas tunggu penjemputan dapat diatur pada rentang 5–60 menit dengan nilai awal 15 menit. Pemeriksaan antrean dijalankan berkala. Untuk mencegah peringatan berulang, catatan absensi memiliki penanda bahwa notifikasi keterlambatan sudah dibuat.
+Batas tunggu penjemputan dapat diatur pada rentang 5–60 menit dengan nilai awal 15 menit. Pemeriksaan antrean dijalankan berkala setiap 60 detik. Untuk mencegah peringatan berulang, catatan absensi memiliki penanda bahwa notifikasi keterlambatan sudah dibuat. Data awal prototipe menyediakan 18 siswa anonim dan catatan absensi contoh agar dashboard tidak kosong saat demonstrasi.
 
 ## 4.2 Pengujian Fungsional
 
-Berikut skenario pengujian yang relevan untuk memeriksa fungsi prototipe. Skenario ini dapat dijalankan kembali setelah perubahan kode atau sebelum demonstrasi.
+Berikut skenario pengujian yang relevan untuk memeriksa fungsi prototipe. README proyek mencatat bahwa skenario fungsional utama telah diuji pada browser Chromium; tabel ini merangkum skenario dan hasil yang harus diperiksa. Catatan tersebut bukan pengganti uji penerimaan di sekolah atau uji keamanan.
 
-| No. | Skenario | Hasil yang diharapkan |
-|---:|---|---|
-| 1 | Membuka dashboard | Ringkasan dan daftar kelas ditampilkan |
-| 2 | Memasukkan kode kartu yang dikenal pada mode masuk | Waktu masuk tercatat dan aktivitas diperbarui |
-| 3 | Memindai kode yang sama dua kali untuk masuk | Aplikasi menolak pencatatan ganda |
-| 4 | Memilih mode pulang sebelum siswa tercatat masuk | Aplikasi menampilkan penolakan yang sesuai |
-| 5 | Mencatat siswa pulang | Siswa muncul pada antrean penjemputan |
-| 6 | Mengonfirmasi penjemput | Nama dan waktu penjemputan tersimpan |
-| 7 | Melewati batas waktu tunggu | Peringatan tampil tanpa membuat notifikasi ganda |
-| 8 | Mengubah pengaturan batas tunggu | Nilai baru tersimpan dan digunakan aplikasi |
-| 9 | Mengekspor laporan | File CSV berhasil diunduh |
-| 10 | Menggunakan input manual tanpa kamera | Kode kartu tetap dapat diproses |
+| No. | Skenario | Hasil yang diharapkan | Catatan proyek |
+|---:|---|---|---|
+| 1 | Membuka dashboard | Ringkasan siswa, kelas, antrean, dan aktivitas ditampilkan | Lulus menurut checklist README |
+| 2 | Memasukkan kode kartu dikenal pada mode masuk | Waktu masuk tercatat dan aktivitas diperbarui | Lulus menurut checklist README |
+| 3 | Memindai kode yang sama dua kali untuk masuk | Aplikasi menolak pencatatan ganda | Lulus menurut checklist README |
+| 4 | Memilih mode pulang sebelum siswa tercatat masuk | Aplikasi menolak proses dengan alasan yang jelas | Lulus menurut checklist README |
+| 5 | Mencatat siswa pulang | Siswa muncul pada antrean penjemputan | Lulus menurut checklist README |
+| 6 | Mengonfirmasi penjemput | Nama, hubungan, dan waktu tersimpan | Lulus menurut checklist README |
+| 7 | Melewati batas waktu tunggu | Peringatan tampil dan tidak dibuat ganda | Lulus menurut checklist README |
+| 8 | Mengubah pengaturan batas tunggu | Nilai baru tersimpan dan digunakan aplikasi | Lulus menurut checklist README |
+| 9 | Mengekspor laporan | File CSV berhasil diunduh | Lulus menurut checklist README |
+| 10 | Menggunakan input manual tanpa kamera | Kode kartu tetap dapat diproses | Jalur alternatif tersedia |
 
 Pengujian ini bersifat fungsional untuk prototipe. Sebelum digunakan secara operasional, pengujian perlu diulang pada perangkat dan browser sekolah, termasuk uji izin kamera, data tersimpan, validasi input, dan proses pemulihan data.
 
 ## 4.3 Keterbatasan dan Keamanan Data
 
-Prototipe belum memiliki autentikasi. Siapa pun yang dapat membuka browser yang menyimpan data berpotensi mengakses atau mengubah data lokal. Data juga tidak dibagikan antarperangkat, dan penghapusan data browser dapat menghilangkan catatan.
+Prototipe belum memiliki autentikasi. Siapa pun yang dapat membuka browser yang menyimpan data berpotensi mengakses atau mengubah data lokal. Data juga tidak dibagikan antarperangkat, dan penghapusan data browser dapat menghilangkan catatan. Perubahan konfigurasi di `data.js` menjadi nilai awal untuk basis data baru; pengaturan yang telah tersimpan sebelumnya di browser tidak otomatis ditimpa.
 
 Informasi anak merupakan data yang perlu dijaga. Data demo pada proyek dibuat anonim. Untuk penggunaan nyata, sekolah perlu menggunakan data seperlunya, membatasi akses, menyediakan pencadangan, menetapkan masa penyimpanan, dan tidak menaruh data siswa pada repositori publik. Pengiriman WhatsApp tetap perlu diperiksa guru; aplikasi ini tidak menjamin pesan terkirim.
 
@@ -267,6 +284,7 @@ Penyimpanan lokal dan tidak adanya login merupakan batasan penting. Oleh karena 
 4. Menggunakan kanal notifikasi resmi apabila sekolah memerlukan pengiriman otomatis.
 5. Menetapkan kebijakan privasi, persetujuan, retensi, dan penghapusan data.
 6. Menguji kamera dan pemindaian pada berbagai perangkat serta kondisi pencahayaan.
+7. Membuat mekanisme migrasi konfigurasi dan data ketika nama kelas atau jam sekolah berubah.
 
 ---
 
@@ -274,9 +292,9 @@ Penyimpanan lokal dan tidak adanya login merupakan batasan penting. Oleh karena 
 
 1. MDN Web Docs. “Window: localStorage property.” Diakses 29 November 2026. https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage
 2. MDN Web Docs. “MediaDevices: getUserMedia() method.” Diakses 29 November 2026. https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia
-3. David Shim. “QRCode.js.” GitHub. https://github.com/davidshimjs/qrcodejs
-4. Cozmo. “jsQR: A pure JavaScript QR code reading library.” GitHub. https://github.com/cozmo/jsQR
-5. Fildzahnhabwah-create. “tugas-praktek-aisyah-nur-dan-hanbwah-fildzah.” GitHub repository, 2026. https://github.com/fildzahnhabwah-create/tugas-praktek-aisyah-nur-dan-hanbwah-fildzah-
+3. David Shim. “QRCode.js.” GitHub. Diakses 29 November 2026. https://github.com/davidshimjs/qrcodejs
+4. Cozmo. “jsQR: A pure JavaScript QR code reading library.” GitHub. Diakses 29 November 2026. https://github.com/cozmo/jsQR
+5. Fildzahnhabwah-create. “tugas-praktek-aisyah-nur-dan-hanbwah-fildzah.” GitHub repository, 2026. Diakses 29 November 2026. https://github.com/fildzahnhabwah-create/tugas-praktek-aisyah-nur-dan-hanbwah-fildzah-
 
 ---
 
