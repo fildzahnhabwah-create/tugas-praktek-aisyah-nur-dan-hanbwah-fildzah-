@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6d28d9">
+<meta name="description" content="Data siswa dan kartu QR absensi TK.">
+<title>Data Siswa — Absensi Digital TK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="app-header"></div>
+<div id="app-tabbar"></div>
+
+<main class="app">
+
+  <div class="section-head" style="margin-top:4px">
+    <div>
+      <h1>Data Siswa</h1>
+      <p class="sub" id="subSiswa">Memuat…</p>
+    </div>
+    <button class="btn btn--primary btn--sm" id="btnTambah">＋ Tambah</button>
+  </div>
+
+  <!-- Pencarian & filter -->
+  <div class="row" style="gap:8px;margin-bottom:10px">
+    <input class="input grow" id="cariSiswa" placeholder="🔍 Cari nama / NIS / kode kartu">
+  </div>
+  <div class="chips" id="chipKelas"></div>
+
+  <!-- Ringkasan -->
+  <div class="stat-grid" id="ringkasSiswa" style="margin:6px 0 14px"></div>
+
+  <!-- Daftar -->
+  <div id="daftarSiswa"></div>
+
+  <div style="height:24px"></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/siswa.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6d28d9">
+<meta name="description" content="Antrean dan konfirmasi penjemputan siswa TK.">
+<title>Penjemputan — Absensi Digital TK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="app-header"></div>
+<div id="app-tabbar"></div>
+
+<main class="app">
+
+  <div class="hero-card fade-up" style="background:linear-gradient(135deg,#0f766e,#10b981 60%,#5eead4)">
+    <div class="row row--between" style="align-items:flex-start">
+      <div class="grow">
+        <h1>Penjemputan</h1>
+        <p class="small" style="margin:0">Konfirmasi siapa yang menjemput anak</p>
+      </div>
+      <div style="text-align:right;flex:0 0 auto">
+        <div style="font-size:1.8rem;font-weight:800;line-height:1" id="heroCount">0</div>
+        <div class="tiny" style="opacity:.85">menunggu</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Peringatan -->
+  <div id="peringatanBox"></div>
+
+  <!-- Daftar menunggu -->
+  <div class="section-head">
+    <div>
+      <h2>Menunggu Dijemput</h2>
+      <p class="sub" id="subAntrean">Memuat…</p>
+    </div>
+    <button class="btn btn--sm btn--outline" id="btnPanggilSemua">📢 Ingatkan semua</button>
+  </div>
+  <div id="antreanList"></div>
+
+  <!-- Sudah dijemput -->
+  <div class="section-head">
+    <div>
+      <h2>Sudah Dijemput</h2>
+      <p class="sub" id="subSelesai">Hari ini</p>
+    </div>
+  </div>
+  <div id="selesaiList"></div>
+
+  <div style="height:24px"></div>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/jemput.js"></script>
+</body>
+</html>

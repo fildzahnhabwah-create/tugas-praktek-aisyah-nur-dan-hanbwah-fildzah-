@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6d28d9">
+<meta name="description" content="Absensi digital TK dengan kartu QR — dashboard guru.">
+<title>Beranda Guru — Absensi Digital TK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="app-header"></div>
+<div id="app-tabbar"></div>
+
+<main class="app">
+
+  <!-- Sapaan -->
+  <section class="hero-card fade-up">
+    <div class="row row--between" style="align-items:flex-start">
+      <div class="grow">
+        <p class="small" style="margin:0 0 4px;opacity:.85" id="greeting">Selamat pagi</p>
+        <h1>Bu Guru 👋</h1>
+        <p class="small" id="tanggalHero">—</p>
+      </div>
+      <div class="center" style="flex:0 0 auto">
+        <div style="font-size:1.9rem;line-height:1">🎒</div>
+        <div style="font-size:.62rem;opacity:.85;margin-top:3px">TA<br>2026/2027</div>
+      </div>
+    </div>
+    <div class="row row--wrap" style="margin-top:14px;gap:8px">
+      <a class="btn btn--sm" href="scan.html?mode=masuk"
+         style="background:rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(6px)">📷 Scan Masuk</a>
+      <a class="btn btn--sm" href="scan.html?mode=pulang"
+         style="background:rgba(255,255,255,.22);color:#fff">🏠&nbsp;Scan Pulang</a>
+      <a class="btn btn--sm" href="laporan.html"
+         style="background:rgba(255,255,255,.22);color:#fff">📊 Laporan</a>
+    </div>
+  </section>
+
+  <!-- Statistik -->
+  <div class="section-head">
+    <div>
+      <h2>Ringkasan Hari Ini</h2>
+      <p class="sub" id="subStatistik">Memuat data…</p>
+    </div>
+    <span class="badge badge--green badge--dot" id="liveBadge">Live</span>
+  </div>
+
+  <div class="stat-grid" id="statGrid"></div>
+
+  <!-- Peringatan belum dijemput -->
+  <section id="zonKritis" class="hide">
+    <div class="section-head">
+      <div>
+        <h2>⏰ Belum Dijemput</h2>
+        <p class="sub">Anak sudah pulang tapi belum ada penjemput</p>
+      </div>
+      <a class="btn btn--sm btn--outline" href="jemput.html">Buka</a>
+    </div>
+    <div id="listKritis"></div>
+  </section>
+
+  <!-- Kehadiran per kelas -->
+  <div class="section-head">
+    <div>
+      <h2>Kehadiran per Kelas</h2>
+      <p class="sub">Persentase anak yang sudah scan masuk</p>
+    </div>
+  </div>
+  <div class="card" id="perKelas"></div>
+
+  <!-- Antrean penjemputan -->
+  <div class="section-head">
+    <div>
+      <h2>Antrean Penjemputan</h2>
+      <p class="sub">Konfirmasi saat orang tua datang</p>
+    </div>
+    <a class="btn btn--sm btn--ghost" href="jemput.html">Lihat semua</a>
+  </div>
+  <div id="antreanPreview"></div>
+
+  <!-- Aktivitas -->
+  <div class="section-head">
+    <div>
+      <h2>Aktivitas Terbaru</h2>
+      <p class="sub">Notifikasi yang terkirim ke orang tua</p>
+    </div>
+    <a class="btn btn--sm btn--ghost" href="notifikasi.html">Semua</a>
+  </div>
+  <div id="aktivitasPreview"></div>
+
+  <div style="height:24px"></div>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/beranda.js"></script>
+</body>
+</html>
