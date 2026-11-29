@@ -3,21 +3,21 @@
    ============================================================ */
 
 const TK = {
-  nama: "TK Contoh Harapan",
+  nama: "TK ABA 03 Karangasem",
   slogan: "Absensi Kartu Digital",
-  alamat: "Alamat sekolah contoh",
+  alamat: "Jetak, Paciran, Lamongan",
   telepon: "6280000000000",
-  kepala: "Kepala TK Demo",
+  kepala: "Dewi Erma Izati S.Pd",
   tahunAjaran: "2026/2027",
-  kelas: ["A1", "A2", "B1", "B2"],
+  kelas: ["PAUD", "TK A", "TK B"],
   jamMasuk: "07:00",
-  jamPulang: "11:30"
+  jamPulang: "09:30"
 };
 
 /* Pengaturan yang bisa diubah guru di halaman Pengaturan */
 const PENGATURAN_AWAL = {
   jamMasuk: "07:00",
-  jamPulang: "11:30",
+  jamPulang: "09:30",
   toleransiMenit: 15,     // batas tunggu sebelum notif "belum dijemput"
   notifOtomatis: true,    // kirim notif otomatis
   suaraNotif: true
@@ -32,7 +32,7 @@ const SISWA_SEED = Array.from({ length: 18 }, (_, index) => {
   const nomor = String(index + 1).padStart(2, "0");
   const nis = String(2026001 + index);
   const hubungan = index % 2 === 0 ? "Ibu" : "Ayah";
-  const kelas = ["A1", "A1", "A1", "A1", "A2", "A2", "A2", "A2", "B1", "B1", "B1", "B1", "B2", "B2", "B2", "B2", "A1", "B1"][index];
+  const kelas = index < 6 ? "PAUD" : index < 12 ? "TK A" : "TK B";
   const warna = ["#fbbf24", "#38bdf8", "#fb7185", "#34d399", "#a78bfa", "#f97316", "#ec4899", "#22d3ee", "#facc15", "#8b5cf6", "#fb923c", "#4ade80", "#f472b6", "#0ea5e9", "#c084fc", "#f59e0b", "#10b981", "#ef4444"][index];
   const namaWali = `Wali ${nomor}`;
   return {

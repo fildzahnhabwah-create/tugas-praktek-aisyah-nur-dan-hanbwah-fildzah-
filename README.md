@@ -113,7 +113,7 @@ Tiga jenis notifikasi yang dibuat sistem:
 
 | Tipe | Kapan dibuat | Isi pesan |
 |---|---|---|
-| 🏫 Masuk | Saat kartu di-scan masuk | "… sudah tiba di TK Contoh Harapan pukul 07:14." |
+| 🏫 Masuk | Saat kartu di-scan masuk | "… sudah tiba di TK ABA 03 Karangasem pukul 07:14." |
 | 🔔 Pulang | Saat kartu di-scan pulang | "… sudah selesai belajar pukul 11:31, mohon segera dijemput." |
 | ⏰ Belum dijemput | Lewat batas tunggu | "… sudah menunggu 42 menit, mohon segera dijemput." |
 | 🤝 Dijemput | Setelah konfirmasi | "… sudah dijemput oleh Wali 01 pukul 11:40." |
